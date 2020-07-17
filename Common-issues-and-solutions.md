@@ -15,3 +15,14 @@ Once gatekeeper is running (1/1), run the following to restore the failure polic
 ```bash
 kubectl patch validatingwebhookconfigurations.admissionregistration.k8s.io gatekeeper-validating-webhook-configuration --type=json -p='[{"op":"replace","path":"/webhooks/0/failurePolicy","value":"Fail"}]'
 ```
+
+# Kubeflow
+
+## Connection errors through the browser (Upstream connect)
+
+Try restarting the following components:
+
+```bash
+kubectl -n kubeflow rollout restart deploy centraldashboard
+kubectl -n Istio-system rollout restart statefulset authservice
+```
