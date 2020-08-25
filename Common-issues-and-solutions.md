@@ -53,7 +53,13 @@ In the event that gatekeeper is `1/1` and you are still having issues:
 1. `kubectl -n gatekeeper-system rollout restart deployment gatekeeper-controller-manager`
 2. `kubectl -n gatekeeper-system scale rs gatekeeper-controller-manager-$OLDRSID --replicas=0`
 
-This should allow the new pod to successfully start. 
+This should allow the new pod to successfully start.
+
+## Slow API calls or command failures with OPA ruled out.
+
+There can be extremely rare times where there are intermittent communication issues between the Kubernetes API server.
+
+You simply have to just restart the Tunnelfront pod after confirming the logs that there have been disconnects.
 
 # Kubeflow
 
