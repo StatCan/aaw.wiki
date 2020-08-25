@@ -55,7 +55,7 @@ In the event that gatekeeper is `1/1` and you are still having issues:
 
 This should allow the new pod to successfully start.
 
-## Slow API calls or command failures with OPA ruled out.
+## Slow API calls or command failures with OPA GateKeeper ruled out.
 
 There can be extremely rare times where there are intermittent communication issues between the Kubernetes API server.
 
