@@ -2,6 +2,30 @@ Here's some of the common issues and resolutions that have been encountered in t
 
 # Kubernetes
 
+## Connect to a Kubernetes Node
+
+The following daemonset is often deployed already based on the platform Terraform.
+
+https://gist.github.com/zachomedia/2a3a799a1468915de7414f2bcacda984
+
+In order to connect to the node first you need to exec into one of the sh-* containers.
+
+```bash
+kubectl exec -it -n kube-system sh-4zfdd sh   
+```
+
+Now you can execute the following chroot command which will give you the node context.
+
+```bash
+chroot /mnt /bin/bash
+```
+
+You will then be greeted by the following entry:
+
+```bash
+root@aks-nodepool1-XXXXXXXX-vmss00006Q:/#  
+```
+
 ## Slow API calls or command failures (context deadline, etc.)
 
 If gatekeeper has crashed, it will begin to block commands that require further validation. Unfortunately, due to a bug, gatekeeper will not restart on its own and requires manual intervention.
