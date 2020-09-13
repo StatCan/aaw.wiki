@@ -71,3 +71,18 @@ Try restarting the following components:
 kubectl -n kubeflow rollout restart deploy centraldashboard
 kubectl -n Istio-system rollout restart statefulset authservice
 ```
+
+## Properly deleting a User
+
+The following deletes the profile and the namespace as well.
+
+```bash
+kubectl get profile
+kubectl delete profile <username>
+```
+
+In case namespace is still not deleted, despite the profile being deleted.
+
+```bash
+kubectl delete ns <username>
+```
