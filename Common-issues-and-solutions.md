@@ -26,6 +26,41 @@ You will then be greeted by the following entry:
 root@aks-nodepool1-XXXXXXXX-vmss00006Q:/#  
 ```
 
+## NodeDiskPressure on individual Kubernetes Node
+
+Usually if a Node has NodeDiskPressure if might be hard to do the connect to Node workflow. In this case you will have to connect to another Node and then ssh onto the Node itself which has NodeDiskPressure
+
+In order to connect to the node first you need to exec into one of the sh-* that don't have the NodeDiskPressure.
+
+```bash
+kubectl exec -it -n kube-system sh-4zfdd sh   
+```
+
+When you are in the container you will need to ensure you have the SSH client.
+
+```bash
+apk --update add openssh-client
+```
+
+At this point you should now be able to SSH into the node with NodeDiskPressure. You can get the SSH key in our Vault instance.
+
+```bash
+ssh -i id_rsa azureuser@aks-nodepool1-XXXXX-vmss0000XX
+```
+
+Once connect to the node you can determine the where the majority of the disk pressure is occurring by using the df command.
+
+```bash
+df -h
+```
+
+For a more interactive tool if the df command is not sufficient you can use ncdu command.
+
+```bash
+apt-get install ncdu -y
+ncdu -x /
+```
+
 ## Slow API calls or command failures (context deadline, etc.)
 
 If gatekeeper has crashed, it will begin to block commands that require further validation. Unfortunately, due to a bug, gatekeeper will not restart on its own and requires manual intervention.
@@ -55,7 +90,7 @@ In the event that gatekeeper is `1/1` and you are still having issues:
 
 This should allow the new pod to successfully start.
 
-## Slow API calls or command failures with OPA GateKeeper ruled out.
+## Slow API calls or command failures with OPA GateKeeper ruled out
 
 There can be extremely rare times where there are intermittent communication issues between the Kubernetes API server.
 
