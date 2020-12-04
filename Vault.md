@@ -52,7 +52,7 @@ Vault integrates with Boathouse to enable the auto-mount of MinIO backed storage
            gid: "100"
            region: us-east-1
            uid: "1000"
-           vault-path: minio_minimal_tenant1/keys/profile-$PROFILE
+           vault-path: $INSTANCE/keys/profile-$PROFILE
            vault-ttl: 24h
    ```
 
