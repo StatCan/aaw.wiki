@@ -1,0 +1,17 @@
+# New MinIO instance
+
+The follow describes the process for adding a new MinIO instance to the DAaaS environment.
+
+1. Deploy the instance in the [minio-operator repo](https://github.com/StatCan/minio-operator/tree/master/instances)
+2. Setup the Vault MinIO secret engine in the [terraform repository](https://github.com/StatCan/terraform-vault-daaas)
+  a. secret_minio_*.tf (defines the secret engine which will allow issuance of MinIO keys)
+  b. policy_boathouse.tf (grant access to boathouse)
+  c. policy_goofys_injector.tf (grant access to the goofys injector)
+  d. policy_minio.tf
+  e. policy_profile_configurator.tf (grant access to the profile configurator to setup roles)
+3. Update the [kubeflow-controller](https://github.com/StatCan/kubeflow-controller)
+
+  > This is a configuration-only update. There is a GitHub secret on the repository
+  > called `MINIO_INSTANCES`, which refers to the name of the secret engine in Vault (example: `minio_minimal_tenant1`).
+  >
+  > This is a comma-separated list: `minio_minimal_tenant1,minio_pachyderm_tenant1,minio_premium_tenant1`
