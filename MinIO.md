@@ -17,7 +17,7 @@ The follow describes the process for adding a new MinIO instance to the DAaaS en
    The variables come from two Kubernetes resources:
 
    ```
-   # _ENDPOINT (https://$URL)
+   # _ENDPOINT ($HOST without https://)
    kubectl -n $INSTANCE_NAMESPACE get ing
 
    # _ACCESS_KEY and _SECRET_KEY
