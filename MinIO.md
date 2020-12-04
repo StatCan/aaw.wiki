@@ -32,3 +32,11 @@ The follow describes the process for adding a new MinIO instance to the DAaaS en
    called `MINIO_INSTANCES`, which refers to the name of the secret engine in Vault (example: `minio_minimal_tenant1`).
    
    This is a comma-separated list: `minio_minimal_tenant1,minio_pachyderm_tenant1,minio_premium_tenant1`
+
+4. Update [MinIO credential injector](https://github.com/StatCan/minio-credential-injector)
+
+   Add additional patches: https://github.com/StatCan/minio-credential-injector/blob/master/mutate.go#L52
+
+5. Update [Goofys Injector](https://github.com/StatCan/goofys-injector)
+
+   Add additional patches: https://github.com/StatCan/goofys-injector/blob/master/mutate.go#L161
