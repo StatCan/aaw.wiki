@@ -33,6 +33,8 @@ The follow describes the process for adding a new MinIO instance to the DAaaS en
    
    This is a comma-separated list: `minio_minimal_tenant1,minio_pachyderm_tenant1,minio_premium_tenant1`
 
+   Once updated, trigger a re-deployment of the kubeflow-controller by re-running the last action run.
+
 4. Update [MinIO credential injector](https://github.com/StatCan/minio-credential-injector)
 
    Add additional patches: https://github.com/StatCan/minio-credential-injector/blob/master/mutate.go#L52
