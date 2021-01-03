@@ -76,6 +76,10 @@ Error parsing Seal configuration: error fetching Azure Key Vault wrapper key inf
 
 This is normal to see once or twice on startup as the identity is being assigned to the underlying VMSS.
 
+If this error persists, then there is an error in the AAD Pod Identity configuration.
+
+1. Check the `clientID` and `resourceID` in the `kubectl -n vault get azure identities.aadpodidentity.k8s.io -o yaml` to ensure they are correct
+
 ### New node: boathouse errors
 
 It is normal to see errors related to boathouse for up to 5 minutes after a node has been added to the cluster. This is because the DaemonSet pod that sets up boathouse is being deployed to the node.
