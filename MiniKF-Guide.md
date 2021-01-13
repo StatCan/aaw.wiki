@@ -1,4 +1,4 @@
-# How to use MiniKF
+# MiniKF Guide
 
 ## Create local MiniKF cluster
 1. Install Vagrant and Virtual Box.
@@ -63,3 +63,6 @@ The front-end is configured to proxy requests to the local API server. It requir
 3.  Run the front-end  `KF_USER_ID=<profile_name> npm start`
 
 The front-end is now available at  `http://localhost:4200/jupyter/`. Since it is disconnected from the  `centraldashboard`  component, you need to type your created namespace in the UI rather than selecting it from a dropdown.
+
+TODO: 
+- add steps for creating a profile/namespace
