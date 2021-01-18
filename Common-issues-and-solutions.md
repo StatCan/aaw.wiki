@@ -121,3 +121,24 @@ In case namespace is still not deleted, despite the profile being deleted.
 ```bash
 kubectl delete ns <username>
 ```
+
+## Corrupted Indexes with Kibana
+
+Deleted corrupted Index:
+
+```bash
+curl -X DELETE -v --user elastic:$(k -n daaas get secret daaas-es-elastic-user '--template={{ .data.elastic }}' | base64 --decode) https://elastic.covid.cloud.statcan.ca/.kibana_5
+```
+
+Deleted corrupted Document:
+
+```bash
+curl -X DELETE -v --user elastic:$PASSWORD https://elastic.covid.cloud.statcan.ca/.kibana_4/_doc/test-test-test
+```
+
+Deleted corrupted Visualization:
+
+```bash
+url -X DELETE -v --user elastic:$PASS https://elastic.covid.cloud.statcan.ca/.kibana_4/_doc/visualization:rl_learning_daily_testing_july4
+```
+
