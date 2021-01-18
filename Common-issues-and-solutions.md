@@ -139,6 +139,6 @@ curl -X DELETE -v --user elastic:$PASSWORD https://elastic.covid.cloud.statcan.c
 Deleted corrupted Visualization:
 
 ```bash
-url -X DELETE -v --user elastic:$PASS https://elastic.covid.cloud.statcan.ca/.kibana_4/_doc/visualization:rl_learning_daily_testing_july4
+curl -X DELETE -v --user elastic:$PASS https://elastic.covid.cloud.statcan.ca/.kibana_4/_doc/visualization:rl_learning_daily_testing_july4
 ```
 
