@@ -149,6 +149,7 @@ Connectivity issues to Managed DB from Kubernetes cluster:
 * Enable VNET peering
 * Add Containers subnet to firewall on database
 * Add Istio ServiceEntry for db 
+* Enable Service Endpoints for Microsoft.Sql on Kubernetes virtual network
 
 ```sh
 apiVersion: networking.istio.io/v1beta1
