@@ -142,3 +142,29 @@ Deleted corrupted Visualization:
 curl -X DELETE -v --user elastic:$PASS https://elastic.covid.cloud.statcan.ca/.kibana_4/_doc/visualization:rl_learning_daily_testing_july4
 ```
 
+## Managed PostgreSQL
+
+Connectivity issues to Managed DB from Kubernetes cluster:
+
+* Enable VNET peering
+* Add Containers subnet to firewall on database
+* Add Istio ServiceEntry for db 
+
+```sh
+apiVersion: networking.istio.io/v1beta1
+kind: ServiceEntry
+metadata:
+  name: managed-postgresql-db
+  namespace: default
+spec:
+  addresses:
+  - XX.XXX.XXX.XXX
+  hosts:
+  - manageddb.postgres.database.azure.com
+  location: MESH_EXTERNAL
+  ports:
+  - name: psql
+    number: 5432
+    protocol: TLS
+  resolution: DNS
+```
