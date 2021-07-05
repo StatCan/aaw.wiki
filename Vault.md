@@ -34,6 +34,14 @@ The sequence of events is:
 3. The returned token is utilized to connect to the Azure Key Vault which contains the decryption key for the information stored in the Storage Account
 4. With the Azure token and decryption key, Vault connects to the Storage Account and reads information stored in a Blob container. The information stored in the container is encrypted (and is decrypted with the key from Key Vault).
 
+### Manual unseal
+
+If for some reason Vault has re-sealed itself, you can manually unseal vault by:
+
+1. `kubectl -n vault exec -it vault-0 -- sh`
+2. `vault operator unseal` [3 times, pasting a different unseal key each time]
+3. `vault status` to confirm that it is no longer sealed
+
 ## Integration with Boathouse
 
 Vault integrates with Boathouse to enable the auto-mount of MinIO backed storage into Notebook containers. https://github.com/StatCan/boathouse/blob/master/docs/diagram.pdf
