@@ -96,6 +96,24 @@ There can be extremely rare times where there are intermittent communication iss
 
 You simply have to just restart the Tunnelfront pod after confirming the logs that there have been disconnects.
 
+## Pods stuck in terminating
+
+Sometimes, a Pod may be stuck in terminating preventing it from being rescheduled.
+This can be caused by Boathouse being unable to unmount its drives.
+
+To verify this, you can check the kubelet logs.
+On a Node, you may use the following:
+
+```sh
+journalctl -u kubelet --since "15 minutes ago"
+```
+
+To remove the Pod forcefully:
+
+```sh
+kubectl delete pod <pod_name> -n <namespace> --grace-period 0 --force
+```
+
 # Kubeflow
 
 ## Connection errors through the browser (Upstream connect)
